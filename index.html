@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desafio dos 10 Segundos</title>
+
+<style>
+body{
+background:#111;
+color:#fff;
+font-family:Arial,sans-serif;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+.card{
+background:#1f1f1f;
+padding:30px;
+border-radius:20px;
+text-align:center;
+width:320px;
+box-shadow:0 0 20px rgba(255,0,0,.4);
+}
+
+h1{
+color:#ff3b3b;
+}
+
+#timer{
+font-size:60px;
+margin:20px 0;
+font-weight:bold;
+}
+
+button{
+padding:15px 25px;
+font-size:18px;
+border:none;
+border-radius:10px;
+margin:10px;
+cursor:pointer;
+}
+
+#start{
+background:#00c853;
+color:#fff;
+}
+
+#stop{
+background:#d50000;
+color:#fff;
+}
+
+#resultado{
+margin-top:20px;
+font-size:20px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="card">
+<h1>Desafio dos 10 Segundos</h1>
+
+<div id="timer">0.000</div>
+
+<button id="start">Iniciar</button>
+<button id="stop">Parar</button>
+
+<div id="resultado"></div>
+
+</div>
+
+<script>
+
+let inicio;
+let intervalo;
+
+document.getElementById("start").onclick=function(){
+
+inicio=Date.now();
+
+intervalo=setInterval(()=>{
+
+let tempo=((Date.now()-inicio)/1000).toFixed(3);
+
+document.getElementById("timer").innerHTML=tempo;
+
+},10);
+
+}
+
+document.getElementById("stop").onclick=function(){
+
+clearInterval(intervalo);
+
+let tempo=parseFloat(document.getElementById("timer").innerHTML);
+
+if(tempo==10.000){
+
+document.getElementById("resultado").innerHTML="🎉 PARABÉNS! VOCÊ GANHOU!";
+
+}else{
+
+document.getElementById("resultado").innerHTML="Seu tempo foi: "+tempo+" segundos.";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
